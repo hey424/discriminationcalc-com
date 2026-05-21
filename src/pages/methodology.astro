@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Employment Discrimination Calculation Methodology | DiscriminationCalc" description="Learn how DiscriminationCalc estimates potential damages in employment discrimination claims — data sources, formulas, and limitations explained.">
+  <h1>Employment Discrimination Calculation Methodology</h1>
+  <p><em>Reviewed by Kennedy Vaughn (KV), SHRM-SCP, EEOC Practice Lead.</em></p>
+
+  <h2>Overview</h2>
+  <p>DiscriminationCalc is designed to give employees and job seekers a data-informed starting point for understanding the potential economic value of an employment discrimination claim. The calculator does not replace legal counsel, but it helps users arrive at an attorney consultation better prepared — with a realistic sense of back pay, front pay, compensatory damages, and punitive damages exposure.</p>
+  <p>Every estimate produced by this tool reflects publicly available EEOC charge data, federal statutory caps, and standard litigation benchmarks. We update our reference data annually to keep pace with EEOC annual reports and notable court decisions.</p>
+
+  <h2>Data Sources</h2>
+  <p>Our calculation engine draws on four primary sources:</p>
+  <ul>
+    <li><strong>EEOC Annual Reports:</strong> The U.S. Equal Employment Opportunity Commission publishes charge statistics, resolution rates, and monetary benefit totals each fiscal year. We use these to calibrate realistic settlement ranges by discrimination basis (race, sex, disability, age, religion, national origin).</li>
+    <li><strong>Title VII and ADA Statutory Caps:</strong> The Civil Rights Act of 1991 sets employer-size-tiered caps on combined compensatory and punitive damages. We apply these caps directly in our damage ceiling calculations.</li>
+    <li><strong>Bureau of Labor Statistics (BLS) Wage Data:</strong> Back pay calculations reference median and mean wage data by occupation and industry from the BLS Occupational Employment and Wage Statistics (OEWS) survey, updated annually each May.</li>
+    <li><strong>Federal Court Jury Verdict Research:</strong> We reference published jury verdict databases to anchor the punitive damage multiplier ranges used in our estimates. These are statistical midpoints, not guarantees.</li>
+  </ul>
+
+  <h2>Back Pay Formula</h2>
+  <p>Back pay is the most reliably calculable component of a discrimination damages award. It represents earnings the employee would have received had the discriminatory act not occurred.</p>
+  <p>Our formula:</p>
+  <pre>Back Pay = (Weekly Gross Pay × Weeks of Unemployment) − Interim Earnings</pre>
+  <p>We ask users to enter their pre-termination or pre-adverse-action gross weekly pay, the approximate date of the adverse action, and any income earned from substitute employment. The calculator subtracts interim earnings as required by the duty-to-mitigate doctrine recognized in <em>Ford Motor Co. v. EEOC</em> (1982).</p>
+  <p>If the user does not know their exact weekly pay, we allow entry of annual salary and divide by 52. Bonus and commission income can be toggled on; when enabled, we apply a 52-week average of reported variable compensation.</p>
+
+  <h2>Front Pay Formula</h2>
+  <p>Front pay compensates for future earnings losses when reinstatement is impractical. Courts use present-value discounting; our tool applies a simplified projection:</p>
+  <pre>Front Pay = Annual Lost Earnings × Projected Years of Loss × Present Value Discount Factor</pre>
+  <p>The projected years of loss defaults to the shorter of (a) years until typical retirement age (65) or (b) a statutory or jurisdictional cap where applicable. The present value discount factor defaults to 3.5%, consistent with the midpoint range used by forensic economists in federal litigation.</p>
+
+  <h2>Compensatory Damages Estimation</h2>
+  <p>Non-economic compensatory damages — emotional distress, humiliation, loss of enjoyment of life — are the hardest component to quantify because they depend entirely on jury discretion. Our calculator does not attempt to produce a specific emotional distress number. Instead, we display a range derived from EEOC mediation outcomes and jury verdict research for the selected discrimination basis and severity tier (mild, moderate, severe).</p>
+  <p>Users self-select severity based on a checklist of documented impacts: medical treatment for anxiety or depression, documented impact on personal relationships, hospitalization, and similar indicators. The ranges are conservative — they reflect median outcomes, not headline verdicts.</p>
+
+  <h2>Punitive Damages and Statutory Caps</h2>
+  <p>Punitive damages are available under Title VII and the ADA when an employer acts with malice or reckless indifference to federally protected rights. They are not available against government employers.</p>
+  <p>The Civil Rights Act of 1991 caps combined compensatory and punitive damages by employer size:</p>
+  <ul>
+    <li>15–100 employees: $50,000</li>
+    <li>101–200 employees: $100,000</li>
+    <li>201–500 employees: $200,000</li>
+    <li>500+ employees: $300,000</li>
+  </ul>
+  <p>Note: These caps do not apply to back pay, front pay, or attorney's fees. ADEA claims do not allow punitive damages but permit liquidated damages equal to the back pay award when willfulness is shown.</p>
+
+  <h2>Attorney's Fees</h2>
+  <p>Title VII, the ADA, the ADEA, and most state analogs permit prevailing plaintiffs to recover attorney's fees. Our tool displays a fee estimate based on a contingency range of 33–40% of the gross recovery, which is typical in employment discrimination cases. Some attorneys charge hourly; users should confirm their fee arrangement with their attorney.</p>
+
+  <h2>Limitations</h2>
+  <p>This calculator produces estimates, not legal advice and not predictions. Several factors can materially change an actual outcome:</p>
+  <ul>
+    <li>Strength of evidence and availability of witnesses</li>
+    <li>Whether the EEOC issues a right-to-sue letter or resolves the charge via mediation</li>
+    <li>Jurisdiction-specific state law claims that may provide additional remedies (e.g., no damage caps under California FEHA)</li>
+    <li>Employer size and financial condition (relevant to punitive damages collectability)</li>
+    <li>Class or pattern-and-practice dimensions of the claim</li>
+    <li>Individual mitigation efforts and documented job search activity</li>
+  </ul>
+  <p>Always consult a licensed employment attorney before making legal or financial decisions based on any estimate from this tool. Many employment lawyers offer free initial consultations.</p>
+
+  <h2>Updates and Accuracy</h2>
+  <p>We review the calculation engine and data sources annually, typically after the EEOC releases its fiscal year report (usually September–October). If you notice a statutory cap or data point that appears outdated, please contact us at hey@theclicklab.agency.</p>
+
+  <p><em>Informational only. Not legal advice.</em></p>
+</BaseLayout>

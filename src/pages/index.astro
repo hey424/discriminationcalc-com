@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Employment Discrimination Calculator | Estimate Claim Value | discriminationcalc.com"
+  description="Use our free employment discrimination calculator to estimate the value of your EEOC or civil rights claim. Enter your situation, damages, and protected class to get started."
+>
+  <h1>Employment Discrimination Calculator</h1>
+  <p class="byline">Reviewed by <a href="/editorial">Kennedy Vaughn (KV)</a>, Editor-in-Chief — EEOC Practice &amp; Title VII Lead. Updated May 2026.</p>
+
+  <p>If you've experienced workplace discrimination based on race, sex, age, disability, religion, national origin, or another protected characteristic, you may be entitled to significant compensation. This calculator provides an evidence-based estimate of your potential recovery based on how the EEOC, plaintiff attorneys, and federal courts typically value these claims.</p>
+
+  <p>This tool is for informational purposes only and does not constitute legal advice. Actual outcomes depend on jurisdiction, evidence quality, employer size, and negotiation. Consult a licensed employment attorney for a precise evaluation.</p>
+
+  <h2>Run the Estimate</h2>
+
+  <form id="calc-form">
+    <label for="claim-type">Type of Discrimination</label>
+    <select id="claim-type" name="claim-type">
+      <option value="race">Race / National Origin (Title VII)</option>
+      <option value="sex">Sex / Gender / Pregnancy (Title VII)</option>
+      <option value="age">Age (ADEA — age 40+)</option>
+      <option value="disability">Disability (ADA)</option>
+      <option value="religion">Religion (Title VII)</option>
+      <option value="retaliation">Retaliation for Protected Activity</option>
+    </select>
+
+    <label for="outcome">Employment Outcome</label>
+    <select id="outcome" name="outcome">
+      <option value="termination">Wrongful Termination</option>
+      <option value="demotion">Demotion / Pay Reduction</option>
+      <option value="hostile">Hostile Work Environment</option>
+      <option value="failure-to-hire">Failure to Hire / Promote</option>
+    </select>
+
+    <label for="employer-size">Employer Size</label>
+    <select id="employer-size" name="employer-size">
+      <option value="small">15–100 employees</option>
+      <option value="medium">101–500 employees</option>
+      <option value="large">501+ employees</option>
+    </select>
+
+    <label for="lost-wages">Lost Wages (past + future estimate, $)</label>
+    <input type="number" id="lost-wages" name="lost-wages" placeholder="e.g. 60000" min="0" />
+
+    <label for="evidence">Strength of Evidence</label>
+    <select id="evidence" name="evidence">
+      <option value="strong">Strong — direct evidence, documented pattern, witnesses</option>
+      <option value="moderate">Moderate — circumstantial evidence, statistical disparity</option>
+      <option value="weak">Weak — timing-based or limited documentation</option>
+    </select>
+
+    <button type="submit">Calculate My Estimate</button>
+  </form>
+
+  <div id="result" style="display:none; background:#e8f0fb; border:1px solid #c5d8f8; border-radius:6px; padding:1.25rem; margin-bottom:2rem;">
+    <h3 id="result-title" style="margin-top:0;">Estimated Claim Value Range</h3>
+    <p id="result-range" style="font-size:1.5rem; font-weight:700; color:#0a66c2;"></p>
+    <p id="result-note" style="font-size:0.9rem; color:#555;"></p>
+  </div>
+
+  <h2>How the Calculator Works</h2>
+  <p>Federal anti-discrimination law allows recovery of several categories of damages:</p>
+  <ul>
+    <li><strong>Back pay:</strong> Lost wages and benefits from the date of the discriminatory act to the judgment or settlement.</li>
+    <li><strong>Front pay:</strong> Future lost earnings when reinstatement is not practical.</li>
+    <li><strong>Compensatory damages:</strong> Emotional distress, mental anguish, and related out-of-pocket losses.</li>
+    <li><strong>Punitive damages:</strong> Available in egregious cases against private employers (not government) to punish and deter. Capped by statute.</li>
+  </ul>
+  <p>Statutory caps apply to compensatory and punitive damages combined under Title VII and the ADA, based on employer size. The ADEA does not allow punitive damages but permits liquidated damages (doubling of back pay) for willful violations.</p>
+
+  <h2>Statutory Damage Caps by Employer Size</h2>
+  <ul>
+    <li><strong>15–100 employees:</strong> $50,000 combined cap on compensatory + punitive damages</li>
+    <li><strong>101–200 employees:</strong> $100,000 cap</li>
+    <li><strong>201–500 employees:</strong> $200,000 cap</li>
+    <li><strong>501+ employees:</strong> $300,000 cap</li>
+  </ul>
+  <p>These caps apply per claim, not per plaintiff. Back pay and front pay are not subject to the cap.</p>
+
+  <h2>Factors That Affect Your Claim Value</h2>
+  <ul>
+    <li><strong>Documentation:</strong> Written evidence — emails, performance reviews, HR complaints — dramatically strengthens a claim. Verbal-only evidence is harder to prove.</li>
+    <li><strong>Comparator evidence:</strong> Showing that similarly situated employees outside your protected class were treated better is one of the most powerful forms of circumstantial evidence.</li>
+    <li><strong>Mitigation:</strong> You have a legal duty to mitigate your losses by seeking comparable employment. Failure to do so reduces back pay recovery.</li>
+    <li><strong>Employer response:</strong> Companies with robust anti-discrimination policies and prompt investigation procedures can argue they acted reasonably, which may limit punitive damages.</li>
+    <li><strong>EEOC charge filing:</strong> Filing an EEOC charge is a prerequisite to a federal lawsuit under Title VII, ADA, and ADEA. The clock on filing is typically 180 or 300 days from the discriminatory act.</li>
+    <li><strong>State law claims:</strong> Many states have broader anti-discrimination laws with higher caps or no caps. State court claims can significantly increase total recovery.</li>
+  </ul>
+
+  <h2>Related Guides</h2>
+  <ul>
+    <li><a href="/guides/how-to-file-an-eeoc-charge">How to File an EEOC Charge</a></li>
+    <li><a href="/guides/what-counts-as-employment-discrimination">What Counts as Employment Discrimination</a></li>
+    <li><a href="/guides/discrimination-evidence-checklist">Discrimination Evidence Checklist</a></li>
+    <li><a href="/guides/state-vs-federal-discrimination-claims">State vs. Federal Discrimination Claims</a></li>
+  </ul>
+
+  <script>
+    const form = document.getElementById('calc-form');
+    const resultDiv = document.getElementById('result');
+    const resultRange = document.getElementById('result-range');
+    const resultNote = document.getElementById('result-note');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const claimType = document.getElementById('claim-type').value;
+      const outcome = document.getElementById('outcome').value;
+      const employerSize = document.getElementById('employer-size').value;
+      const lostWages = parseFloat(document.getElementById('lost-wages').value) || 0;
+      const evidence = document.getElementById('evidence').value;
+
+      // Compensatory/punitive caps by employer size
+      const caps = { small: 50000, medium: 150000, large: 300000 };
+      const cap = caps[employerSize];
+
+      // Base emotional distress range
+      let edLow = 15000, edHigh = 60000;
+      if (evidence === 'strong') { edLow = 40000; edHigh = 150000; }
+      if (evidence === 'weak') { edLow = 5000; edHigh = 25000; }
+
+      // Punitive multiplier
+      let punitiveLow = 0, punitiveHigh = 0;
+      if (evidence === 'strong' && (claimType === 'race' || claimType === 'sex' || claimType === 'retaliation')) {
+        punitiveLow = lostWages * 0.5;
+        punitiveHigh = lostWages * 1.5;
+      }
+
+      // Cap combined non-economic
+      const nonEconLow = Math.min(edLow + punitiveLow, cap);
+      const nonEconHigh = Math.min(edHigh + punitiveHigh, cap);
+
+      const totalLow = lostWages + nonEconLow;
+      const totalHigh = lostWages + nonEconHigh;
+
+      // ADEA liquidated damages (doubles back pay for willful)
+      let adNote = '';
+      if (claimType === 'age' && evidence === 'strong') {
+        adNote = ' ADEA: willful age discrimination allows doubling of back pay as liquidated damages.';
+      }
+
+      const fmt = (n) => '$' + Math.round(n).toLocaleString();
+
+      resultRange.textContent = fmt(totalLow) + ' – ' + fmt(totalHigh);
+      resultNote.textContent = 'Estimate includes lost wages plus compensatory damages subject to the $' + cap.toLocaleString() + ' statutory cap for an employer of this size. Punitive damages require proof of malice or reckless indifference.' + adNote + ' This is not legal advice.';
+      resultDiv.style.display = 'block';
+      resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</BaseLayout>
