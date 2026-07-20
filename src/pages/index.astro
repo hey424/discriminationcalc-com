@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadCapture from '../components/LeadCapture.astro';
 ---
 <BaseLayout
   title="Employment Discrimination Calculator | Estimate Claim Value | discriminationcalc.com"
@@ -59,7 +60,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p id="result-note" style="font-size:0.9rem; color:#555;"></p>
   </div>
 
-  <h2>How the Calculator Works</h2>
+  
+
+  <LeadCapture caseType="employment_discrimination" caseTypeLabel="Employment Discrimination" />
+<h2>How the Calculator Works</h2>
   <p>Federal anti-discrimination law allows recovery of several categories of damages:</p>
   <ul>
     <li><strong>Back pay:</strong> Lost wages and benefits from the date of the discriminatory act to the judgment or settlement.</li>
@@ -90,10 +94,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <h2>Related Guides</h2>
   <ul>
-    <li><a href="/guides/how-to-file-an-eeoc-charge">How to File an EEOC Charge</a></li>
-    <li><a href="/guides/what-counts-as-employment-discrimination">What Counts as Employment Discrimination</a></li>
-    <li><a href="/guides/discrimination-evidence-checklist">Discrimination Evidence Checklist</a></li>
-    <li><a href="/guides/state-vs-federal-discrimination-claims">State vs. Federal Discrimination Claims</a></li>
+    <li><a href="/guides/how-to-file-an-eeoc-charge/">How to File an EEOC Charge</a></li>
+    <li><a href="/guides/what-counts-as-employment-discrimination/">What Counts as Employment Discrimination</a></li>
+    <li><a href="/guides/discrimination-evidence-checklist/">Discrimination Evidence Checklist</a></li>
+    <li><a href="/guides/state-vs-federal-discrimination-claims/">State vs. Federal Discrimination Claims</a></li>
   </ul>
 
   <script>
